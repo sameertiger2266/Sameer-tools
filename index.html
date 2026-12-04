@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sameer Tools - Free Online Tools</title>
+<meta name="description" content="Sameer Tools offers free online tools for text, YouTube thumbnails and more.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f3ff;color:#25234a}
+header{background:linear-gradient(120deg,#5427d8,#ed42a6);color:white;padding:25px 15px;text-align:center}
+header h1{font-size:32px;margin-bottom:9px}
+header p{font-size:15px}
+nav{background:#fff;padding:14px;text-align:center;position:sticky;top:0;box-shadow:0 2px 10px #0001}
+nav a{color:#5427d8;text-decoration:none;font-weight:bold;margin:0 10px;font-size:14px}
+.container{max-width:1000px;margin:auto;padding:22px 15px}
+.welcome{text-align:center;padding:25px 5px}
+.welcome h2{font-size:27px;color:#5427d8;margin-bottom:10px}
+.welcome p{color:#666;line-height:1.6}
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin:20px 0;font-size:16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:white;padding:20px;border-radius:17px;box-shadow:0 5px 20px #34208012}
+.card h3{color:#5427d8;margin-bottom:12px}
+.card p{color:#666;font-size:14px;line-height:1.5;margin-bottom:13px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button{background:linear-gradient(120deg,#5427d8,#ed42a6);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;margin-top:7px}
+button:hover{opacity:.9}
+.result{margin-top:12px;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.result img{width:100%;max-width:400px;border-radius:10px;margin-top:10px}
+footer{text-align:center;background:#25234a;color:white;padding:25px 12px;margin-top:30px;line-height:1.8}
+footer a{color:#ffd5f1}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛠️ Sameer Tools</h1>
+<p>Your Free Online Tools Platform</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
+
+<main class="container" id="home">
+<section class="welcome">
+<h2>Welcome to Sameer Tools</h2>
+<p>Use simple and useful online tools for your daily digital work. Free, fast and mobile-friendly!</p>
+</section>
+
+<input class="search" id="search" placeholder="🔍 Search a tool..." oninput="searchTools()">
+
+<section class="tools" id="tools">
+
+<div class="card tool">
+<h3>▶️ YouTube Thumbnail Preview</h3>
+<p>Enter a YouTube video link to preview its thumbnail.</p>
+<input id="ytlink" placeholder="Paste YouTube video URL">
+<button onclick="getThumbnail()">Show Thumbnail</button>
+<div class="result" id="ytresult"></div>
+</div>
+
+<div class="card tool">
+<h3>📝 Word Counter</h3>
+<p>Count words, characters and sentences in your text.</p>
+<textarea id="wordtext" placeholder="Type or paste your text..." oninput="countWords()"></textarea>
+<div class="result" id="wordresult">Words: 0 | Characters: 0 | Sentences: 0</div>
+</div>
+
+<div class="card tool">
+<h3>🔠 Text Case Converter</h3>
+<p>Convert your text into different letter cases.</p>
+<textarea id="casetext" placeholder="Enter your text..."></textarea>
+<button onclick="convertCase('upper')">UPPERCASE</button>
+<button onclick="convertCase('lower')">lowercase</button>
+<button onclick="convertCase('title')">Title Case</button>
+<div class="result" id="caseresult"></div>
+</div>
+
+<div class="card tool">
+<h3>📋 Text Copy Tool</h3>
+<p>Write text and copy it with one tap.</p>
+<textarea id="copytext" placeholder="Write something..."></textarea>
+<button onclick="copyText()">Copy Text</button>
+<div class="result" id="copyresult"></div>
+</div>
+
+<div class="card tool">
+<h3>📸 Instagram Account Help</h3>
+<p>Find official Instagram help for login and account recovery problems.</p>
+<a href="https://www.instagram.com/hacked/" target="_blank" rel="noopener">
+<button>Open Official Help</button>
+</a>
+</div>
+
+<div class="card tool">
+<h3>🖼️ Image Resizer</h3>
+<p>This tool is coming soon. We plan to add image resizing features here.</p>
+<button disabled>Coming Soon</button>
+</div>
+
+</section>
+
+<section class="card" id="about" style="margin-top:25px">
+<h3>About Sameer Tools</h3>
+<p>Sameer Tools is an independent online tools website created to make everyday digital tasks easier. Our aim is to provide simple, useful and free tools for everyone.</p>
+</section>
+</main>
+
+<footer>
+<strong>Sameer Tools</strong><br>
+Free Online Tools for Everyone<br>
+<p>© 2026 Sameer Tools. All rights reserved.</p>
+<p>Independent website. Not affiliated with Google, YouTube, Instagram or Meta.</p>
+</footer>
+
+<script>
+function getThumbnail(){
+ const url=document.getElementById('ytlink').value.trim();
+ const result=document.getElementById('ytresult');
+ let id='';
+ try{
+  const u=new URL(url);
+  if(u.hostname.includes('youtu.be')) id=u.pathname.slice(1);
+  else if(u.hostname.includes('youtube.com')) id=u.searchParams.get('v')||'';
+  else if(u.hostname.includes('youtube.com')&&u.pathname.includes('/shorts/')) id=u.pathname.split('/shorts/')[1].split('/')[0];
+  else if(u.pathname.includes('/shorts/')) id=u.pathname.split('/shorts/')[1].split('/')[0];
+ }catch(e){}
+ if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){
+  result.textContent='Please enter a valid YouTube video link.';
+  return;
+ }
+ const img='https://img.youtube.com/vi/'+id+'/hqdefault.jpg';
+ result.innerHTML='<p>Thumbnail preview:</p><img src="'+img+'" alt="YouTube thumbnail"><br><a href="'+img+'" target="_blank" rel="noopener">Open image</a>';
+}
+function countWords(){
+ const t=document.getElementById('wordtext').value.trim();
+ const words=t?t.split(/\s+/).length:0;
+ const chars=document.getElementById('wordtext').value.length;
+ const sentences=t?t.split(/[.!?]+/).filter(x=>x.trim()).length:0;
+ document.getElementById('wordresult').textContent='Words: '+words+' | Characters: '+chars+' | Sentences: '+sentences;
+}
+function convertCase(type){
+ let t=document.getElementById('casetext').value;
+ if(type==='upper')t=t.toUpperCase();
+ if(type==='lower')t=t.toLowerCase();
+ if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ document.getElementById('caseresult').textContent=t;
+}
+async function copyText(){
+ const t=document.getElementById('copytext').value;
+ try{
+  await navigator.clipboard.writeText(t);
+  document.getElementById('copyresult').textContent='Text copied!';
+ }catch(e){
+  document.getElementById('copyresult').textContent='Copy not supported here. Please select and copy manually.';
+ }
+}
+function searchTools(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.tool').forEach(card=>{
+  card.classList.toggle('hidden',!card.innerText.toLowerCase().includes(q));
+ });
+}
+</script>
+</body>
+</html>
