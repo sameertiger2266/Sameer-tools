@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,33 +7,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sameer Tools - Free Online Tools</title>
-<meta name="description" content="Sameer Tools offers free online tools for text, YouTube thumbnails and more.">
+<meta name="description" content="Sameer Tools offers free online YouTube, text and image tools.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f4f3ff;color:#25234a}
 header{background:linear-gradient(120deg,#5427d8,#ed42a6);color:white;padding:25px 15px;text-align:center}
 header h1{font-size:32px;margin-bottom:9px}
-header p{font-size:15px}
-nav{background:#fff;padding:14px;text-align:center;position:sticky;top:0;box-shadow:0 2px 10px #0001}
-nav a{color:#5427d8;text-decoration:none;font-weight:bold;margin:0 10px;font-size:14px}
+nav{background:white;padding:14px;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0001}
+nav a{color:#5427d8;text-decoration:none;font-weight:bold;margin:0 9px;font-size:14px}
 .container{max-width:1000px;margin:auto;padding:22px 15px}
 .welcome{text-align:center;padding:25px 5px}
 .welcome h2{font-size:27px;color:#5427d8;margin-bottom:10px}
-.welcome p{color:#666;line-height:1.6}
-.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin:20px 0;font-size:16px}
+.welcome p,.card p{color:#666;line-height:1.6}
+.search,input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0;font-size:15px}
+.search{border-radius:12px;margin:20px 0}
+textarea{min-height:100px;resize:vertical}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:white;padding:20px;border-radius:17px;box-shadow:0 5px 20px #34208012}
-.card h3{color:#5427d8;margin-bottom:12px}
-.card p{color:#666;font-size:14px;line-height:1.5;margin-bottom:13px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0;font-size:15px}
-textarea{min-height:110px;resize:vertical}
-button{background:linear-gradient(120deg,#5427d8,#ed42a6);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;margin-top:7px}
+.card{background:white;padding:20px;border-radius:17px;box-shadow:0 5px 20px #34208012;margin-bottom:16px}
+.card h3{color:#5427d8;margin-bottom:10px}
+.card p{font-size:14px;margin-bottom:12px}
+button{background:linear-gradient(120deg,#5427d8,#ed42a6);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:5px 3px}
 button:hover{opacity:.9}
-.result{margin-top:12px;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
-.result img{width:100%;max-width:400px;border-radius:10px;margin-top:10px}
+button:disabled{opacity:.5}
+.result{margin-top:12px;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
+.result img{max-width:100%;border-radius:10px;margin-top:10px}
+.category-btn{width:100%;min-height:115px;font-size:18px}
+.page{display:none}
+.page.active{display:block}
+.toolbox{display:none;margin-top:15px;border-top:1px solid #eee;padding-top:12px}
+.toolbox.open{display:block}
+.small{font-size:12px;color:#777}
 footer{text-align:center;background:#25234a;color:white;padding:25px 12px;margin-top:30px;line-height:1.8}
 footer a{color:#ffd5f1}
 .hidden{display:none}
+.preview3d{font-size:35px;font-weight:bold;text-align:center;color:#ed42a6;text-shadow:2px 2px #5427d8,4px 4px #aaa;padding:20px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -43,130 +52,473 @@ footer a{color:#ffd5f1}
 </header>
 
 <nav>
-<a href="#home">Home</a>
-<a href="#tools">Tools</a>
+<a href="#" onclick="showPage('home');return false">Home</a>
+<a href="#" onclick="showPage('youtube');return false">YouTube Tools</a>
+<a href="#" onclick="showPage('text');return false">Word & Text</a>
+<a href="#" onclick="showPage('image');return false">Image Tools</a>
 <a href="#about">About</a>
 </nav>
 
-<main class="container" id="home">
-<section class="welcome">
+<main class="container">
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+<div class="welcome">
 <h2>Welcome to Sameer Tools</h2>
-<p>Use simple and useful online tools for your daily digital work. Free, fast and mobile-friendly!</p>
-</section>
+<p>Simple and useful online tools for your daily digital work. Free, fast and mobile-friendly!</p>
+</div>
+
+<div class="tools">
+<div class="card">
+<button class="category-btn" onclick="showPage('youtube')">▶️<br>YouTube Tools</button>
+<p>Create titles, descriptions, tags, hashtags and preview thumbnails.</p>
+</div>
+<div class="card">
+<button class="category-btn" onclick="showPage('text')">📝<br>Word & Text Tools</button>
+<p>Count, convert, repeat, copy and style your text.</p>
+</div>
+<div class="card">
+<button class="category-btn" onclick="showPage('image')">🖼️<br>Image Tools</button>
+<p>Resize images, create QR codes and work with image files.</p>
+</div>
+</div>
 
 <input class="search" id="search" placeholder="🔍 Search a tool..." oninput="searchTools()">
+<div class="tools" id="searchResults"></div>
 
-<section class="tools" id="tools">
+<section class="card" id="about">
+<h3>About Sameer Tools</h3>
+<p>Sameer Tools is an independent online tools website created to make everyday digital tasks easier. Our aim is to provide simple, useful and free tools for everyone.</p>
+</section>
+</section>
+
+<!-- YOUTUBE PAGE -->
+<section id="youtube" class="page">
+<div class="welcome"><h2>▶️ YouTube Tools</h2><p>Useful tools for YouTube creators.</p></div>
+<button onclick="showPage('home')">← Back to Home</button>
+<div class="tools">
 
 <div class="card tool">
-<h3>▶️ YouTube Thumbnail Preview</h3>
-<p>Enter a YouTube video link to preview its thumbnail.</p>
-<input id="ytlink" placeholder="Paste YouTube video URL">
+<h3>Thumbnail Preview</h3>
+<p>Enter a YouTube video link.</p>
+<input id="ytlink" placeholder="Paste YouTube URL">
 <button onclick="getThumbnail()">Show Thumbnail</button>
 <div class="result" id="ytresult"></div>
 </div>
 
 <div class="card tool">
-<h3>📝 Word Counter</h3>
-<p>Count words, characters and sentences in your text.</p>
+<h3>YouTube Title Generator</h3>
+<p>Generate title ideas from your topic.</p>
+<input id="titleTopic" placeholder="Enter video topic">
+<button onclick="makeTitles()">Generate Titles</button>
+<div class="result" id="titleResult"></div>
+</div>
+
+<div class="card tool">
+<h3>YouTube Description Generator</h3>
+<input id="descTopic" placeholder="Enter video topic">
+<input id="channelName" placeholder="Channel name (optional)">
+<button onclick="makeDescription()">Generate Description</button>
+<div class="result" id="descResult"></div>
+</div>
+
+<div class="card tool">
+<h3>YouTube Tags Generator</h3>
+<input id="tagTopic" placeholder="Enter video topic">
+<button onclick="makeTags()">Generate Tags</button>
+<div class="result" id="tagResult"></div>
+</div>
+
+<div class="card tool">
+<h3>YouTube Hashtag Generator</h3>
+<input id="hashTopic" placeholder="Enter video topic">
+<button onclick="makeHashtags()">Generate Hashtags</button>
+<div class="result" id="hashResult"></div>
+</div>
+
+<div class="card tool">
+<h3>YouTube Keywords Generator</h3>
+<input id="keyTopic" placeholder="Enter video topic">
+<button onclick="makeKeywords()">Generate Keywords</button>
+<div class="result" id="keyResult"></div>
+</div>
+</div>
+<p class="small">Note: These are topic-based suggestions, not live YouTube search data or guaranteed ranking keywords.</p>
+</section>
+
+<!-- TEXT PAGE -->
+<section id="text" class="page">
+<div class="welcome"><h2>📝 Word & Text Tools</h2><p>Make your daily text work easier.</p></div>
+<button onclick="showPage('home')">← Back to Home</button>
+<div class="tools">
+
+<div class="card tool">
+<h3>Word Counter</h3>
 <textarea id="wordtext" placeholder="Type or paste your text..." oninput="countWords()"></textarea>
 <div class="result" id="wordresult">Words: 0 | Characters: 0 | Sentences: 0</div>
 </div>
 
 <div class="card tool">
-<h3>🔠 Text Case Converter</h3>
-<p>Convert your text into different letter cases.</p>
+<h3>Text Case Converter</h3>
 <textarea id="casetext" placeholder="Enter your text..."></textarea>
 <button onclick="convertCase('upper')">UPPERCASE</button>
 <button onclick="convertCase('lower')">lowercase</button>
 <button onclick="convertCase('title')">Title Case</button>
+<button onclick="convertCase('sentence')">Sentence case</button>
 <div class="result" id="caseresult"></div>
 </div>
 
 <div class="card tool">
-<h3>📋 Text Copy Tool</h3>
-<p>Write text and copy it with one tap.</p>
+<h3>Text Copy Tool</h3>
 <textarea id="copytext" placeholder="Write something..."></textarea>
-<button onclick="copyText()">Copy Text</button>
+<button onclick="copyText('copytext','copyresult')">Copy Text</button>
 <div class="result" id="copyresult"></div>
 </div>
 
 <div class="card tool">
-<h3>📸 Instagram Account Help</h3>
-<p>Find official Instagram help for login and account recovery problems.</p>
-<a href="https://www.instagram.com/hacked/" target="_blank" rel="noopener">
-<button>Open Official Help</button>
-</a>
+<h3>Text Repeater</h3>
+<textarea id="repeatText" placeholder="Enter text to repeat"></textarea>
+<input id="repeatCount" type="number" min="1" max="100" value="5" placeholder="Repeat count">
+<button onclick="repeatText()">Repeat Text</button>
+<div class="result" id="repeatResult"></div>
 </div>
 
 <div class="card tool">
-<h3>🖼️ Image Resizer</h3>
-<p>This tool is coming soon. We plan to add image resizing features here.</p>
-<button disabled>Coming Soon</button>
+<h3>Font Changer</h3>
+<textarea id="fontText" placeholder="Enter text"></textarea>
+<button onclick="changeFont()">Make Bold Style</button>
+<div class="result" id="fontResult"></div>
 </div>
 
+<div class="card tool">
+<h3>Grammar Fix - Basic</h3>
+<textarea id="grammarText" placeholder="Enter your sentence"></textarea>
+<button onclick="basicGrammar()">Correct Basic Formatting</button>
+<div class="result" id="grammarResult"></div>
+<p class="small">Basic capitalization and spacing only. This is not a full AI grammar checker.</p>
+</div>
+
+<div class="card tool">
+<h3>3D Text Generator</h3>
+<input id="threeText" placeholder="Enter text">
+<button onclick="make3D()">Create 3D Text</button>
+<div class="preview3d" id="threeResult">Your Text</div>
+</div>
+
+</div>
 </section>
 
-<section class="card" id="about" style="margin-top:25px">
-<h3>About Sameer Tools</h3>
-<p>Sameer Tools is an independent online tools website created to make everyday digital tasks easier. Our aim is to provide simple, useful and free tools for everyone.</p>
+<!-- IMAGE PAGE -->
+<section id="image" class="page">
+<div class="welcome"><h2>🖼️ Image Tools</h2><p>Simple browser-based image tools.</p></div>
+<button onclick="showPage('home')">← Back to Home</button>
+<div class="tools">
+
+<div class="card tool">
+<h3>Image Resizer</h3>
+<input type="file" id="resizeFile" accept="image/*">
+<input type="number" id="resizeWidth" placeholder="New width in pixels">
+<input type="number" id="resizeHeight" placeholder="New height in pixels">
+<button onclick="resizeImage()">Resize & Download</button>
+<div class="result" id="resizeResult"></div>
+</div>
+
+<div class="card tool">
+<h3>Image to QR Code</h3>
+<p>Enter a public image URL to create a QR code linking to it.</p>
+<input id="qrText" placeholder="Paste image URL">
+<button onclick="makeQR()">Generate QR Code</button>
+<div id="qrResult" class="result"></div>
+</div>
+
+<div class="card tool">
+<h3>Transparent Image Background Colour</h3>
+<p>Choose a transparent PNG and a background colour.</p>
+<input type="file" id="bgFile" accept="image/png">
+<input type="color" id="bgColor" value="#ffffff">
+<button onclick="changeBackground()">Add Background & Download</button>
+<div class="result" id="bgResult"></div>
+<p class="small">This adds a colour behind transparent areas; it does not automatically remove a photo background.</p>
+</div>
+
+<div class="card tool">
+<h3>Image Encrypt</h3>
+<p>Encrypt an image file with a password.</p>
+<input type="file" id="encryptFile" accept="image/*">
+<input type="password" id="encryptPass" placeholder="Create a password">
+<button onclick="encryptImage()">Encrypt & Download</button>
+<div class="result" id="encryptResult"></div>
+</div>
+
+<div class="card tool">
+<h3>Image Decrypt</h3>
+<p>Decrypt an image previously encrypted with this tool.</p>
+<input type="file" id="decryptFile" accept=".stimg,application/octet-stream">
+<input type="password" id="decryptPass" placeholder="Enter password">
+<button onclick="decryptImage()">Decrypt & Download</button>
+<div class="result" id="decryptResult"></div>
+</div>
+
+</div>
 </section>
+
 </main>
 
 <footer>
 <strong>Sameer Tools</strong><br>
-Free Online Tools for Everyone<br>
+Free Online Tools for Everyone
 <p>© 2026 Sameer Tools. All rights reserved.</p>
 <p>Independent website. Not affiliated with Google, YouTube, Instagram or Meta.</p>
 </footer>
 
 <script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
 function getThumbnail(){
  const url=document.getElementById('ytlink').value.trim();
  const result=document.getElementById('ytresult');
  let id='';
  try{
   const u=new URL(url);
-  if(u.hostname.includes('youtu.be')) id=u.pathname.slice(1);
-  else if(u.hostname.includes('youtube.com')) id=u.searchParams.get('v')||'';
-  else if(u.hostname.includes('youtube.com')&&u.pathname.includes('/shorts/')) id=u.pathname.split('/shorts/')[1].split('/')[0];
-  else if(u.pathname.includes('/shorts/')) id=u.pathname.split('/shorts/')[1].split('/')[0];
+  if(u.hostname.includes('youtu.be')) id=u.pathname.slice(1).split('/')[0];
+  else if(u.hostname.includes('youtube.com')){
+   id=u.searchParams.get('v')||'';
+   if(!id && u.pathname.includes('/shorts/')) id=u.pathname.split('/shorts/')[1].split('/')[0];
+   if(!id && u.pathname.includes('/embed/')) id=u.pathname.split('/embed/')[1].split('/')[0];
+  }
  }catch(e){}
  if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){
-  result.textContent='Please enter a valid YouTube video link.';
-  return;
+  result.textContent='Please enter a valid YouTube video link.';return;
  }
  const img='https://img.youtube.com/vi/'+id+'/hqdefault.jpg';
- result.innerHTML='<p>Thumbnail preview:</p><img src="'+img+'" alt="YouTube thumbnail"><br><a href="'+img+'" target="_blank" rel="noopener">Open image</a>';
+ result.innerHTML='<p>Thumbnail preview:</p><img src="'+img+'" alt="YouTube thumbnail"><br><a target="_blank" rel="noopener" href="'+img+'">Open image</a>';
 }
+
+function makeTitles(){
+ const t=document.getElementById('titleTopic').value.trim();
+ if(!t)return alert('Enter a topic first');
+ const ideas=[
+  'Complete Guide to '+t,
+  '10 Things You Should Know About '+t,
+  'How to Learn '+t+' - Beginner Guide',
+  t+': Tips, Tricks and Important Facts',
+  'Everything You Need to Know About '+t
+ ];
+ document.getElementById('titleResult').innerHTML=ideas.map(x=>'• '+x).join('<br>');
+}
+function makeDescription(){
+ const t=document.getElementById('descTopic').value.trim();
+ const c=document.getElementById('channelName').value.trim()||'our channel';
+ if(!t)return alert('Enter a topic first');
+ document.getElementById('descResult').textContent=
+ 'Welcome to '+c+'! In this video, we explore '+t+'. Watch till the end and share your thoughts in the comments. If you find this video useful, like, share and subscribe for more content.\\n\\n#'+t.replace(/[^a-z0-9]/gi,'')+' #YouTube #Learning';
+}
+function makeTags(){
+ const t=document.getElementById('tagTopic').value.trim();
+ if(!t)return alert('Enter a topic first');
+ const words=t.split(/\s+/);
+ const tags=[t,...words, t+' tutorial',t+' guide','learn '+t,t+' tips',t+' for beginners'];
+ document.getElementById('tagResult').textContent=[...new Set(tags)].join(', ');
+}
+function makeHashtags(){
+ const t=document.getElementById('hashTopic').value.trim();
+ if(!t)return alert('Enter a topic first');
+ document.getElementById('hashResult').textContent=
+ [...new Set([t,...t.split(/\s+/),'YouTube','Trending','Tutorial'])].map(x=>'#'+x.replace(/[^a-z0-9]/gi,'')).join(' ');
+}
+function makeKeywords(){
+ const t=document.getElementById('keyTopic').value.trim();
+ if(!t)return alert('Enter a topic first');
+ document.getElementById('keyResult').textContent=
+ [t,'what is '+t,'how to '+t,t+' explained',t+' for beginners',t+' tips',t+' tutorial'].join(', ');
+}
+
 function countWords(){
- const t=document.getElementById('wordtext').value.trim();
+ const raw=document.getElementById('wordtext').value;
+ const t=raw.trim();
  const words=t?t.split(/\s+/).length:0;
- const chars=document.getElementById('wordtext').value.length;
  const sentences=t?t.split(/[.!?]+/).filter(x=>x.trim()).length:0;
- document.getElementById('wordresult').textContent='Words: '+words+' | Characters: '+chars+' | Sentences: '+sentences;
+ document.getElementById('wordresult').textContent=
+ 'Words: '+words+' | Characters: '+raw.length+' | Sentences: '+sentences;
 }
 function convertCase(type){
  let t=document.getElementById('casetext').value;
  if(type==='upper')t=t.toUpperCase();
  if(type==='lower')t=t.toLowerCase();
  if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ if(type==='sentence')t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase());
  document.getElementById('caseresult').textContent=t;
 }
-async function copyText(){
- const t=document.getElementById('copytext').value;
+async function copyText(inputId,resultId){
+ const t=document.getElementById(inputId).value;
  try{
   await navigator.clipboard.writeText(t);
-  document.getElementById('copyresult').textContent='Text copied!';
+  document.getElementById(resultId).textContent='Text copied!';
  }catch(e){
-  document.getElementById('copyresult').textContent='Copy not supported here. Please select and copy manually.';
+  document.getElementById(resultId).textContent='Copy not supported. Please select and copy manually.';
  }
 }
-function searchTools(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.tool').forEach(card=>{
-  card.classList.toggle('hidden',!card.innerText.toLowerCase().includes(q));
+function repeatText(){
+ const t=document.getElementById('repeatText').value;
+ const n=Math.min(100,Math.max(1,Number(document.getElementById('repeatCount').value)||1));
+ document.getElementById('repeatResult').textContent=Array(n).fill(t).join(' ');
+}
+function changeFont(){
+ const t=document.getElementById('fontText').value;
+ const normal='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+ const bold='𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇';
+ let out='';
+ for(const ch of t){const i=normal.indexOf(ch);out+=i>=0?Array.from(bold)[i]:ch;}
+ document.getElementById('fontResult').textContent=out;
+}
+function basicGrammar(){
+ let t=document.getElementById('grammarText').value.trim().replace(/\s+/g,' ');
+ if(t)t=t.charAt(0).toUpperCase()+t.slice(1);
+ if(t && !/[.!?]$/.test(t))t+='.';
+ document.getElementById('grammarResult').textContent=t;
+}
+function make3D(){
+ document.getElementById('threeResult').textContent=
+ document.getElementById('threeText').value||'Your Text';
+}
+
+function loadImage(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>resolve({img,url});
+  img.onerror=reject;
+  img.src=url;
  });
+}
+function downloadCanvas(canvas,name){
+ const a=document.createElement('a');
+ a.download=name;a.href=canvas.toDataURL('image/png');a.click();
+}
+async function resizeImage(){
+ const file=document.getElementById('resizeFile').files[0];
+ const w=Number(document.getElementById('resizeWidth').value);
+ const h=Number(document.getElementById('resizeHeight').value);
+ if(!file||!w||!h)return alert('Choose an image and enter width and height.');
+ try{
+  const {img,url}=await loadImage(file);
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(img,0,0,w,h);
+  downloadCanvas(c,'resized-image.png');
+  document.getElementById('resizeResult').textContent='Resized image downloaded.';
+  URL.revokeObjectURL(url);
+ }catch(e){alert('Could not process this image.');}
+}
+function makeQR(){
+ const value=document.getElementById('qrText').value.trim();
+ const box=document.getElementById('qrResult');
+ box.innerHTML='';
+ if(!value)return alert('Enter an image URL.');
+ if(!window.QRCode)return alert('QR library did not load. Check your internet connection.');
+ new QRCode(box,{text:value,width:200,height:200});
+}
+async function changeBackground(){
+ const file=document.getElementById('bgFile').files[0];
+ if(!file)return alert('Choose a transparent PNG image.');
+ try{
+  const {img,url}=await loadImage(file);
+  const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=document.getElementById('bgColor').value;
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(img,0,0);
+  downloadCanvas(c,'background-colour.png');
+  document.getElementById('bgResult').textContent='Image downloaded.';
+  URL.revokeObjectURL(url);
+ }catch(e){alert('Could not process image.');}
+}
+
+async function getKey(password,salt){
+ const enc=new TextEncoder();
+ const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey(
+  {name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},
+  base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']
+ );
+}
+async function encryptImage(){
+ const file=document.getElementById('encryptFile').files[0];
+ const pass=document.getElementById('encryptPass').value;
+ if(!file||!pass)return alert('Choose an image and enter a password.');
+ if(!crypto.subtle)return alert('Secure encryption requires HTTPS.');
+ try{
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await getKey(pass,salt);
+  const data=await file.arrayBuffer();
+  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);
+  const output=new Uint8Array(4+salt.length+iv.length+encrypted.byteLength);
+  output.set([83,84,73,49],0);
+  output.set(salt,4);output.set(iv,20);
+  output.set(new Uint8Array(encrypted),32);
+  const blob=new Blob([output],{type:'application/octet-stream'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='encrypted-image.stimg';a.click();
+  URL.revokeObjectURL(a.href);
+  document.getElementById('encryptResult').textContent='Encrypted file downloaded. Keep your password safe.';
+ }catch(e){alert('Encryption failed.');}
+}
+async function decryptImage(){
+ const file=document.getElementById('decryptFile').files[0];
+ const pass=document.getElementById('decryptPass').value;
+ if(!file||!pass)return alert('Choose an encrypted file and enter its password.');
+ try{
+  const data=new Uint8Array(await file.arrayBuffer());
+  if(data.length<33||data[0]!==83||data[1]!==84||data[2]!==73||data[3]!==49)
+   throw new Error('Invalid file');
+  const salt=data.slice(4,20),iv=data.slice(20,32),cipher=data.slice(32);
+  const key=await getKey(pass,salt);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);
+  const blob=new Blob([plain],{type:'application/octet-stream'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='decrypted-image';a.click();
+  URL.revokeObjectURL(a.href);
+  document.getElementById('decryptResult').textContent='Decryption successful. Check the downloaded file.';
+ }catch(e){document.getElementById('decryptResult').textContent='Decryption failed. Check the password and file.';}
+}
+
+function searchTools(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const results=document.getElementById('searchResults');
+ results.innerHTML='';
+ if(!q)return;
+ const names=[
+ ['YouTube Thumbnail Preview','youtube'],
+ ['YouTube Title Generator','youtube'],
+ ['YouTube Description Generator','youtube'],
+ ['YouTube Tags Generator','youtube'],
+ ['YouTube Hashtag Generator','youtube'],
+ ['YouTube Keywords Generator','youtube'],
+ ['Word Counter','text'],
+ ['Text Case Converter','text'],
+ ['Text Copy Tool','text'],
+ ['Text Repeater','text'],
+ ['Font Changer','text'],
+ ['Grammar Fix','text'],
+ ['3D Text Generator','text'],
+ ['Image Resizer','image'],
+ ['Image to QR Code','image'],
+ ['Image Background Colour','image'],
+ ['Image Encrypt','image'],
+ ['Image Decrypt','image']
+ ];
+ names.filter(x=>x[0].toLowerCase().includes(q)).forEach(x=>{
+  const card=document.createElement('div');
+  card.className='card';
+  const h=document.createElement('h3');h.textContent=x[0];
+  const b=document.createElement('button');b.textContent='Open Category';
+  b.onclick=()=>showPage(x[1]);
+  card.append(h,b);results.append(card);
+ });
+ if(!results.children.length)results.textContent='No matching tool found.';
 }
 </script>
 </body>
